@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venkata R Macherla — Lead Software Engineer</title>
+<meta name="description" content="Venkata R Macherla — Lead Software Engineer with 14+ years building cloud-native Java, Spring Boot, and AWS systems.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1d1f23;
+    --muted: #5d636e;
+    --line: #e6e3dc;
+    --accent: #1f5fbf;
+    --accent-soft: #e8f0fb;
+    --chip: #f1efea;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1a1d21;
+      --text: #e9eaec;
+      --muted: #a2a8b2;
+      --line: #2b3036;
+      --accent: #7fb0ff;
+      --accent-soft: #1c2a40;
+      --chip: #23272d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .brand span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 20px; }
+  .hero p.lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 720px; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); color: var(--text); background: var(--surface);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1726; } }
+  .btn:hover { text-decoration: none; filter: brightness(1.05); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+  .stat { border-left: 2px solid var(--accent); padding-left: 14px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Sections */
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 40px; max-width: 680px; }
+
+  /* Strengths */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 16px; margin: 0 0 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Experience */
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .job:first-of-type { border-top: 0; padding-top: 0; }
+  .when { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .when .co { display: block; color: var(--text); font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .job h3 { margin: 0 0 10px; font-size: 18px; }
+  .job ul { margin: 0; padding-left: 18px; }
+  .job li { margin-bottom: 6px; }
+  .job li::marker { color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  @media (max-width: 720px) { .job { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 32px; }
+  .skills dt { font-weight: 600; padding-top: 4px; }
+  .skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13.5px; padding: 4px 11px; border-radius: 6px; background: var(--chip); border: 1px solid var(--line); }
+  @media (max-width: 720px) { .skills { grid-template-columns: 1fr; gap: 6px; } .skills dd { margin-bottom: 14px; } }
+
+  /* Education */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  .card .meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  /* Contact */
+  .contact { text-align: center; border-bottom: 0; }
+  .contact .sub { margin-left: auto; margin-right: auto; }
+  .contact .cta { justify-content: center; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Venkata <span>Macherla</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Lead Software Engineer · Richmond, VA</p>
+    <h1>Venkata R Macherla</h1>
+    <p class="lede">I design, build, and own cloud-native, multi-tier applications on AWS for highly regulated financial services and healthcare organizations, with deep expertise in Java, Spring Boot, and RESTful microservices.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vramana97@hotmail.com">Get in touch</a>
+      <a class="btn" href="#experience">View experience</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>14+</b><span>Years of experience</span></div>
+      <div class="stat"><b>AWS</b><span>Certified Solutions Architect</span></div>
+      <div class="stat"><b>90%</b><span>Test coverage sustained</span></div>
+      <div class="stat"><b>M.S.</b><span>Computer Engineering</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <p class="sub">Strong system design and object-oriented development, backed by hands-on delivery across the AWS stack. I work independently to own products end to end across the SDLC, communicate progress and risks clearly, and mentor engineers to raise the quality bar for the whole team.</p>
+    <div class="grid">
+      <div class="card"><h3>Java, Spring Boot &amp; REST APIs</h3><p>RESTful and gRPC microservices with Spring Boot, Spring Security, Spring Data JPA, and Hibernate, plus Python, Node.js/TypeScript, and Go.</p></div>
+      <div class="card"><h3>System Design</h3><p>Cloud-native, event-driven, multi-tier systems for high-availability, mission-critical financial applications.</p></div>
+      <div class="card"><h3>AWS Cloud</h3><p>EC2, ECS/Fargate, Lambda, API Gateway, RDS, DynamoDB, S3, SQS, SNS, VPC, CloudFront, WAF, Route 53, with Terraform, CDK, and SAM.</p></div>
+      <div class="card"><h3>Data Storage</h3><p>Optimized SQL for PostgreSQL, Oracle, and MySQL; DynamoDB and MongoDB for NoSQL; data pipelines on S3, Redshift, and Athena.</p></div>
+      <div class="card"><h3>DevOps &amp; CI/CD</h3><p>Pipelines with Jenkins, Docker, Terraform, and AWS CLI; containerized services migrated to ECS/Fargate.</p></div>
+      <div class="card"><h3>Performance Tuning</h3><p>Higher API throughput and lower latency through load testing, query optimization, auto-scaling, and root-cause analysis.</p></div>
+      <div class="card"><h3>Test Automation</h3><p>Unit, integration, and ATDD testing with JUnit, Mockito, Spring Test, Cucumber, Selenium, pytest, Jasmine, and Karma.</p></div>
+      <div class="card"><h3>Software Security</h3><p>OAuth 2.0, JWT/JWE, Spring Security, Okta SSO/MFA, AWS WAF, IAM least privilege, RBAC, and network controls.</p></div>
+      <div class="card"><h3>Technical Leadership</h3><p>Code reviews, architecture design sessions, mentoring, and cross-functional delivery in Agile teams.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Fourteen years across healthcare, asset management, banking, and the public sector.</p>
+
+    <div class="job">
+      <div class="when"><span class="co">Optum Technology</span>Dec 2025 – Present<br>Remote</div>
+      <div>
+        <h3>Senior Software Engineer</h3>
+        <ul>
+          <li>Subject Matter Expert for critical Java/Spring Boot business applications across production environments.</li>
+          <li>Own and resolve client-critical P1/P2 incidents within strict SLAs, with root cause analysis that eliminates recurring issues.</li>
+          <li>Resolve defects across Spring Boot REST services and Angular/TypeScript front ends.</li>
+          <li>Build automation tools in Java, Spring Boot, and Node.js that reduce manual operational effort.</li>
+          <li>Create Splunk and Dynatrace dashboards, alerts, and health checks to catch issues before they reach users.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">PostgreSQL</span><span class="tag">Splunk</span><span class="tag">Dynatrace</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><span class="co">Commonwealth Savers</span>Dec 2021 – Dec 2025<br>Richmond, VA</div>
+      <div>
+        <h3>Principal Software Engineer</h3>
+        <ul>
+          <li>Designed and developed Node.js and Go REST APIs for high-availability financial applications.</li>
+          <li>Led migration from legacy authentication to Okta with MFA and centralized identity governance.</li>
+          <li>Architected AWS serverless solutions with Lambda, API Gateway, S3, SNS, and SQS.</li>
+          <li>Configured AWS WAF web ACLs and rules on CloudFront to protect public-facing applications.</li>
+          <li>Containerized services with Docker on ECS and built infrastructure as code with AWS CDK and SAM.</li>
+          <li>Performance-tuned APIs with Artillery load tests and mentored junior developers.</li>
+        </ul>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Go</span><span class="tag">AWS Lambda</span><span class="tag">CloudFront</span><span class="tag">WAF</span><span class="tag">Okta</span><span class="tag">ECS</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><span class="co">T. Rowe Price</span>May 2021 – Dec 2021<br>Owings Mills, MD</div>
+      <div>
+        <h3>Senior Software Cloud Engineer</h3>
+        <ul>
+          <li>Built secure REST and gRPC services with Java, Spring Boot, and Spring Security.</li>
+          <li>Built data validation, transformation, and loader components on AWS Lambda with the Java SDK.</li>
+          <li>Provisioned ECS with Terraform, migrated services to Fargate, and set up RDS for PostgreSQL.</li>
+          <li>Built a reusable OAuth service library for client services.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">gRPC</span><span class="tag">Terraform</span><span class="tag">Fargate</span><span class="tag">RDS</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><span class="co">Capital One</span>Jun 2016 – Dec 2018<br>May 2019 – May 2021</div>
+      <div>
+        <h3>Senior Software Engineer</h3>
+        <ul>
+          <li>Implemented backend APIs in Java, Python, Go, and Node.js, and REST/GraphQL services with FastAPI.</li>
+          <li>Used Amazon DynamoDB as a NoSQL data store for backend services.</li>
+          <li>Administered AWS infrastructure (EC2, ALB, ECS, Route 53, RDS, S3, IAM, SNS, CloudWatch) with CloudFormation and Terraform.</li>
+          <li>Built CI/CD and batch pipelines with Jenkins, Chef, Terraform, and EMR; containerized services onto Fargate.</li>
+          <li>Sustained 90% code coverage with ATDD and unit tests.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">DynamoDB</span><span class="tag">Angular</span><span class="tag">Jenkins</span><span class="tag">New Relic</span></div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><span class="co">ICMA-RC</span>Dec 2018 – May 2019<br>Richmond, VA</div>
+      <div>
+        <h3>Senior Consultant</h3>
+        <ul>
+          <li>Built proofs of concept to modernize legacy applications and evaluate COTS replacements.</li>
+          <li>Authored a paper with modernization recommendations for legacy audits.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when"><span class="co">Virginia ABC</span>Nov 2011 – May 2016<br>Richmond, VA</div>
+      <div>
+        <h3>Full Stack Java Developer</h3>
+        <ul>
+          <li>Built full-stack applications with Struts 2, Spring, Hibernate/JPA, REST, and SOAP.</li>
+          <li>Wrote complex Oracle SQL, views, and triggers; built reporting, scheduling, and SFTP file-transfer services.</li>
+          <li>Configured Jenkins builds with SonarQube analysis and deployed to WebLogic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Technical skills</h2>
+    <p class="sub">The tools I reach for most, grouped by area.</p>
+    <dl class="skills" id="skill-list"></dl>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education &amp; certification</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="two">
+      <div class="card"><h3>Master of Science, Computer Engineering</h3><div class="meta">Stratford University, Virginia · 2012</div></div>
+      <div class="card"><h3>Bachelor of Science, Computer Science</h3><div class="meta">Hyderabad, Telangana, India · 2010</div></div>
+      <div class="card"><h3>AWS Certified Solutions Architect – Associate</h3><div class="meta">Amazon Web Services · 2019</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="sub">Open to lead engineering roles building secure, scalable cloud platforms.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vramana97@hotmail.com">vramana97@hotmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Venkata R Macherla</footer>
+
+<script>
+  const skills = {
+    "Languages": ["Java", "Python", "TypeScript", "JavaScript", "SQL", "Go", "Scala", "Node.js", "Shell"],
+    "Frameworks": ["Spring Boot", "Spring Security", "Spring Data JPA", "Spring Batch", "Hibernate", "REST", "gRPC", "GraphQL", "FastAPI", "NestJS", "Kafka", "RabbitMQ"],
+    "Cloud (AWS)": ["EC2", "ECS", "Fargate", "Lambda", "API Gateway", "RDS", "DynamoDB", "S3", "SQS", "SNS", "VPC", "CloudFront", "WAF", "Route 53", "IAM", "CloudWatch", "Redshift", "Athena"],
+    "Databases": ["PostgreSQL", "Oracle", "MySQL", "DynamoDB", "MongoDB"],
+    "CI/CD & IaC": ["Docker", "Kubernetes", "Jenkins", "Terraform", "CloudFormation", "AWS CDK", "SAM", "Maven", "Git", "SonarQube"],
+    "Front end": ["Angular", "React", "TypeScript", "HTML5", "SCSS", "Material Design"],
+    "Testing": ["JUnit", "Mockito", "Spring Test", "Cucumber", "Selenium", "pytest", "Jasmine", "Karma", "Artillery"],
+    "Security": ["Spring Security", "OAuth 2.0", "JWT/JWE", "Okta SSO/MFA", "AWS WAF", "IAM", "RBAC"],
+    "Observability": ["CloudWatch", "Splunk", "Dynatrace", "New Relic", "PagerDuty", "Kibana"]
+  };
+  const dl = document.getElementById("skill-list");
+  for (const [group, items] of Object.entries(skills)) {
+    const dt = document.createElement("dt"); dt.textContent = group;
+    const dd = document.createElement("dd");
+    items.forEach(s => { const c = document.createElement("span"); c.className = "chip"; c.textContent = s; dd.appendChild(c); });
+    dl.append(dt, dd);
+  }
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
